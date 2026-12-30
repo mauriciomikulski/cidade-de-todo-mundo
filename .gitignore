@@ -1,0 +1,5 @@
+/node_modules/
+/dist/
+/.angular/
+/src/game/catalog.generated.json
+*.log

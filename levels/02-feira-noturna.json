@@ -1,0 +1,101 @@
+{
+  "id": "02-feira-noturna",
+  "title": "Feira noturna",
+  "brief": "As barracas fecham às 20h. Reorganize os acessos à feira com o orçamento do bairro.",
+  "budget": 5,
+  "clock": "19:50",
+  "destination": {
+    "name": "Feira noturna",
+    "position": [
+      7,
+      3
+    ]
+  },
+  "grid": [
+    "T##W#W##T",
+    "#..a....#",
+    "#.TTT.W.#",
+    "#..b..#C#",
+    "#.WTT.T.#",
+    "#..c....#",
+    "T##T#T##T"
+  ],
+  "residents": [
+    {
+      "name": "Rosa",
+      "story": "Vai buscar as encomendas da feira. Precisa de um caminho iluminado.",
+      "start": [
+        1,
+        1
+      ],
+      "needs": [
+        "well-lit"
+      ],
+      "departure": 2,
+      "deadline": 10
+    },
+    {
+      "name": "Noah",
+      "story": "Vai ajudar na desmontagem. Precisa percorrer um caminho sem degraus.",
+      "start": [
+        2,
+        3
+      ],
+      "needs": [
+        "step-free"
+      ],
+      "departure": 1,
+      "deadline": 10
+    },
+    {
+      "name": "Sol",
+      "story": "Chega pelo canal para recolher as caixas vazias.",
+      "start": [
+        1,
+        5
+      ],
+      "needs": [],
+      "departure": 0,
+      "deadline": 10
+    }
+  ],
+  "barriers": [
+    {
+      "tile": "a",
+      "label": "Alameda do canal",
+      "intervention": {
+        "id": "luz",
+        "title": "Iluminar alameda",
+        "description": "Acende a iluminação no trecho escuro junto ao canal.",
+        "cost": 2
+      },
+      "blocks": "well-lit"
+    },
+    {
+      "tile": "b",
+      "label": "Desnível da praça",
+      "intervention": {
+        "id": "nivelar",
+        "title": "Nivelar passagem",
+        "description": "Remove o degrau no caminho pela praça.",
+        "cost": 3
+      },
+      "blocks": "step-free"
+    },
+    {
+      "tile": "c",
+      "label": "Portão do cais",
+      "intervention": {
+        "id": "cais",
+        "title": "Manter cais aberto",
+        "description": "Mantém aberta a passagem junto ao cais.",
+        "cost": 2
+      },
+      "closesAt": 5
+    }
+  ],
+  "solution": [
+    "luz",
+    "nivelar"
+  ]
+}

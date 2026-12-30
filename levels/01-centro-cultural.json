@@ -1,0 +1,101 @@
+{
+  "id": "01-centro-cultural",
+  "title": "Centro cultural",
+  "brief": "A oficina começa às 18h. Abra caminhos para três moradores chegarem a tempo.",
+  "budget": 4,
+  "clock": "17:48",
+  "destination": {
+    "name": "Centro cultural",
+    "position": [
+      7,
+      3
+    ]
+  },
+  "grid": [
+    "T#T###T#T",
+    "#..a....#",
+    "#.TTT.#.#",
+    "#..b..#C#",
+    "#.TTT.T.#",
+    "#..c....#",
+    "T##T#T##T"
+  ],
+  "residents": [
+    {
+      "name": "Lia",
+      "story": "Vai mediar a oficina. Precisa de um caminho sem degraus.",
+      "start": [
+        1,
+        5
+      ],
+      "needs": [
+        "step-free"
+      ],
+      "departure": 4,
+      "deadline": 12
+    },
+    {
+      "name": "Davi",
+      "story": "Vai tocar na abertura. Precisa de sinal sonoro para usar essa travessia.",
+      "start": [
+        2,
+        3
+      ],
+      "needs": [
+        "audible"
+      ],
+      "departure": 3,
+      "deadline": 12
+    },
+    {
+      "name": "Bia",
+      "story": "Vai fotografar o encontro. Sai cedo da rua de cima.",
+      "start": [
+        1,
+        1
+      ],
+      "needs": [],
+      "departure": 0,
+      "deadline": 12
+    }
+  ],
+  "barriers": [
+    {
+      "tile": "a",
+      "label": "Escada da Rua Norte",
+      "intervention": {
+        "id": "rampa",
+        "title": "Instalar rampa",
+        "description": "Cria uma passagem sem degraus na Rua Norte.",
+        "cost": 3
+      },
+      "blocks": "step-free"
+    },
+    {
+      "tile": "b",
+      "label": "Travessia da praça",
+      "intervention": {
+        "id": "sinal",
+        "title": "Adicionar sinal sonoro",
+        "description": "Adapta a travessia para quem precisa de indicação sonora.",
+        "cost": 2
+      },
+      "blocks": "audible"
+    },
+    {
+      "tile": "c",
+      "label": "Portão lateral",
+      "intervention": {
+        "id": "portao",
+        "title": "Manter portão aberto",
+        "description": "Mantém a passagem lateral aberta até o fim da fase.",
+        "cost": 2
+      },
+      "closesAt": 6
+    }
+  ],
+  "solution": [
+    "sinal",
+    "portao"
+  ]
+}

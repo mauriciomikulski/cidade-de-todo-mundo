@@ -1,0 +1,113 @@
+{
+  "id": "03-cinema-na-praca",
+  "title": "Cinema na praça",
+  "brief": "A sessão começa às 19h30. Cada morador parte de um ponto diferente da praça.",
+  "budget": 5,
+  "clock": "19:18",
+  "destination": {
+    "name": "Cinema na praça",
+    "position": [
+      7,
+      3
+    ]
+  },
+  "grid": [
+    "T##T####T",
+    "#..a....#",
+    "#.TT#.T.#",
+    "#.b...#C#",
+    "#.T#T.T.#",
+    "#..c.d..#",
+    "T##W#W##T"
+  ],
+  "residents": [
+    {
+      "name": "Nina",
+      "story": "Vai apresentar o filme. Precisa de um caminho sem degraus e iluminado.",
+      "start": [
+        1,
+        5
+      ],
+      "needs": [
+        "step-free",
+        "well-lit"
+      ],
+      "departure": 4,
+      "deadline": 12
+    },
+    {
+      "name": "Alex",
+      "story": "Vai operar o projetor. Precisa de sinal sonoro para usar essa travessia.",
+      "start": [
+        1,
+        3
+      ],
+      "needs": [
+        "audible"
+      ],
+      "departure": 2,
+      "deadline": 12
+    },
+    {
+      "name": "Jo",
+      "story": "Leva os ingressos ao cinema e pode sair mais cedo.",
+      "start": [
+        1,
+        1
+      ],
+      "needs": [],
+      "departure": 0,
+      "deadline": 12
+    }
+  ],
+  "barriers": [
+    {
+      "tile": "a",
+      "label": "Grade da Rua Norte",
+      "intervention": {
+        "id": "grade",
+        "title": "Estender horário da grade",
+        "description": "Deixa a Rua Norte aberta durante toda a fase.",
+        "cost": 2
+      },
+      "closesAt": 8
+    },
+    {
+      "tile": "b",
+      "label": "Travessia da escola",
+      "intervention": {
+        "id": "travessia",
+        "title": "Equipar travessia",
+        "description": "Instala aviso sonoro na travessia da escola.",
+        "cost": 2
+      },
+      "blocks": "audible"
+    },
+    {
+      "tile": "c",
+      "label": "Escada do jardim",
+      "intervention": {
+        "id": "escada",
+        "title": "Criar passagem em nível",
+        "description": "Remove o desnível junto ao jardim.",
+        "cost": 2
+      },
+      "blocks": "step-free"
+    },
+    {
+      "tile": "d",
+      "label": "Trecho escuro do jardim",
+      "intervention": {
+        "id": "jardim",
+        "title": "Iluminar jardim",
+        "description": "Ilumina a passagem do jardim até a praça.",
+        "cost": 3
+      },
+      "blocks": "well-lit"
+    }
+  ],
+  "solution": [
+    "escada",
+    "jardim"
+  ]
+}

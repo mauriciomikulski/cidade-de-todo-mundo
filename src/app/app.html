@@ -1,0 +1,157 @@
+<a class="skip-link" href="#conteudo">Pular para o jogo</a>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true">✦</span> Cidade de Todo Mundo</a>
+    <a class="contribute" [href]="github" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="conteudo" class="shell" tabindex="-1">
+  <section class="intro" aria-labelledby="game-title">
+    <div>
+      <h1 id="game-title">Todo mundo precisa<br class="desktop-break"> chegar.</h1>
+      <p>Planeje melhorias no bairro e teste o trajeto de cada morador.</p>
+    </div>
+    <p class="progress-count"><strong>{{ completed().size }}/{{ levels.length }}</strong> fases concluídas</p>
+  </section>
+
+  <nav class="level-nav" aria-label="Fases">
+    @for (item of levels; track item.id; let index = $index) {
+      <button class="level-tab" type="button" [class.active]="index === phase()"
+        [attr.aria-current]="index === phase() ? 'step' : null" (click)="switchPhase(index)">
+        <span class="level-number" [class.complete]="completed().has(item.id)" aria-hidden="true">{{ completed().has(item.id) ? '✓' : (index + 1).toString().padStart(2, '0') }}</span>
+        {{ item.title }}
+        @if (completed().has(item.id)) { <span class="sr-only">, concluída</span> }
+      </button>
+    }
+  </nav>
+
+  <div class="layout">
+    <section class="panel map-panel" aria-labelledby="phase-title">
+      <div class="map-heading">
+        <div>
+          <h2 id="phase-title">{{ level().title }}</h2>
+          <p>{{ level().brief }}</p>
+        </div>
+        <span class="destination-tag"><b aria-hidden="true">◆</b> Destino</span>
+      </div>
+
+      <figure class="map-figure">
+        <div class="board"
+          [style.--columns]="level().grid[0].length"
+          [style.--rows]="level().grid.length"
+          [attr.data-route-color]="colors[residentIndex()]" aria-hidden="true">
+          @for (cell of grid(); track cell.key) {
+            <div class="cell" [class.street]="cell.street" [class.building]="cell.tile === '#'"
+              [class.tree]="cell.tile === 'T'" [class.water]="cell.tile === 'W'" [class.goal]="cell.tile === 'C'"
+              [class.barrier]="!!cell.barrier" [class.improved]="cell.barrier && installed().has(cell.barrier.intervention.id)"
+              [class.route]="routeKeys().has(cell.key)" [class.blocked]="blockedAt(cell.position)">
+              @if (cell.tile === 'C') {
+                <span class="goal-icon" title="{{ level().destination.name }}">◆</span>
+              } @else if (cell.barrier; as barrier) {
+                <span class="barrier-icon" title="{{ barrier.label }}">{{ installed().has(barrier.intervention.id) ? '✓' : '!' }}</span>
+              } @else if (cell.starts.length) {
+                <div class="origins">
+                  @for (origin of cell.starts; track origin) {
+                    <span class="origin-marker" [attr.data-color]="colors[origin]" [title]="level().residents[origin].name">{{ level().residents[origin].name.charAt(0) }}</span>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <figcaption class="legend">
+          <span><i class="legend-origin" aria-hidden="true"></i> Partida</span>
+          <span><i class="legend-barrier" aria-hidden="true">!</i> Barreira</span>
+          <span><i class="legend-improvement" aria-hidden="true">✓</i> Melhoria</span>
+          <span><i class="legend-goal" aria-hidden="true">◆</i> {{ level().destination.name }} ({{ cellName(level().destination.position) }})</span>
+        </figcaption>
+      </figure>
+
+      <section class="residents" aria-labelledby="residents-title">
+        <div class="residents-heading">
+          <h3 id="residents-title">Moradores</h3>
+          @if (tested()) { <span>{{ arrivals() }}/{{ level().residents.length }} chegaram</span> }
+        </div>
+        <div class="resident-options" aria-label="Escolher trajeto">
+          @for (resident of level().residents; track resident.name; let index = $index) {
+            <button class="resident-button" type="button" [attr.aria-pressed]="index === residentIndex()" (click)="residentIndex.set(index)">
+              <span class="origin-marker" [attr.data-color]="colors[index]" aria-hidden="true">{{ resident.name.charAt(0) }}</span>
+              {{ resident.name }}
+              @if (tested()) {
+                <span class="resident-status" [class.arrived]="results()[index].status === 'arrived'"
+                  [attr.aria-label]="results()[index].status === 'arrived' ? 'chegou' : 'trajeto com problema'">{{ results()[index].status === 'arrived' ? '✓' : '!' }}</span>
+              }
+            </button>
+          }
+        </div>
+        @let resident = level().residents[residentIndex()];
+        <div class="resident-detail" aria-live="polite">
+          <p>{{ resident.story }}</p>
+          <p class="timing">Parte de {{ cellName(resident.start) }} às {{ clock(resident.departure) }} · Precisa chegar até {{ clock(resident.deadline) }}</p>
+          @if (resident.needs.length) {
+            <ul class="needs" aria-label="Requisitos do trajeto">
+              @for (need of resident.needs; track need) { <li>{{ needLabels[need] }}</li> }
+            </ul>
+          }
+          @if (tested()) {
+            @let result = currentResult();
+            <p class="route-result" [class.success]="result.status === 'arrived'">
+              @switch (result.status) {
+                @case ('arrived') { Chegou ao destino às {{ clock(result.arrival) }}. }
+                @case ('late') { Chegada prevista às {{ clock(result.arrival) }}, depois do prazo. }
+                @case ('blocked') { Trajeto bloqueado em {{ cellName(result.point) }} · {{ result.barrier.label }}. }
+                @case ('unreachable') { Nenhum trajeto disponível. }
+              }
+            </p>
+            <details class="route-detail">
+              <summary>Ver coordenadas do trajeto</summary>
+              <p>{{ describePath(result.path) }}</p>
+            </details>
+          }
+        </div>
+      </section>
+    </section>
+
+    <aside class="panel plan-panel" aria-labelledby="plan-title">
+      <div class="plan-heading">
+        <h2 id="plan-title">Plano de melhorias</h2>
+        <p>Escolha intervenções dentro do orçamento.</p>
+      </div>
+      <div class="budget">
+        <span>Créditos disponíveis</span>
+        <strong>{{ remaining() }} <span>/ {{ level().budget }}</span></strong>
+        <meter [max]="level().budget" [value]="remaining()" aria-label="Créditos disponíveis">{{ remaining() }} de {{ level().budget }}</meter>
+      </div>
+
+      <div class="interventions">
+        @for (barrier of level().barriers; track barrier.tile) {
+          @let item = barrier.intervention;
+          <label class="intervention" [class.selected]="installed().has(item.id)">
+            <input type="checkbox" [checked]="installed().has(item.id)" (change)="toggle(item.id); control.checked = installed().has(item.id)" #control>
+            <span class="intervention-copy">
+              <strong>{{ item.title }}</strong>
+              <span>{{ item.description }}</span>
+              @if (barrier.closesAt !== undefined) { <small>Fecha às {{ clock(barrier.closesAt) }}</small> }
+            </span>
+            <span class="cost" [attr.aria-label]="item.cost + ' créditos'">{{ item.cost }}</span>
+          </label>
+        }
+      </div>
+
+      <div class="plan-actions">
+        <button type="button" class="primary" (click)="testPlan()">Testar rotas <span aria-hidden="true">→</span></button>
+        <button type="button" class="secondary" (click)="reset()">Reiniciar plano</button>
+      </div>
+      <p class="plan-message" role="status">{{ message() }}</p>
+      @if (won() && phase() + 1 < levels.length) {
+        <button type="button" class="next" (click)="switchPhase(phase() + 1)">Próxima fase <span aria-hidden="true">→</span></button>
+      }
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <p>As fases são fictícias e criadas pela comunidade.</p>
+    <a [href]="github + '/blob/main/CONTRIBUTING.md'" target="_blank" rel="noopener noreferrer">Como criar uma fase <span aria-hidden="true">↗</span></a>
+  </footer>
+</main>
