@@ -2,7 +2,7 @@
 
 Um puzzle de acessibilidade urbana. Você tem um orçamento para melhorar o bairro e precisa fazer com que cada morador chegue ao destino dentro do horário.
 
-**[Jogar no GitHub Pages](https://mauriciomikulski.github.io/cidade-de-todo-mundo/)** · **[Contribuir com uma fase](CONTRIBUTING.md)**
+**[Jogar no GitHub Pages](https://mauriciomikulski.github.io/cidade-de-todo-mundo/)** · **[Ideias para contribuir](CONTRIBUTION_IDEAS.md)**
 
 ## Como jogar
 

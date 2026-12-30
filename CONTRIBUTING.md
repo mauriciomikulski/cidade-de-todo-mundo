@@ -1,6 +1,8 @@
 # Contribuir
 
-Você pode propor novos bairros, corrigir barreiras ou melhorar a acessibilidade do próprio jogo. Para contribuir com uma fase, faça um fork e siga os passos abaixo.
+Você pode propor novos bairros, corrigir barreiras ou melhorar a acessibilidade do próprio jogo. Veja as [ideias para contribuir](CONTRIBUTION_IDEAS.md) e como assumir uma tarefa ou abrir uma issue.
+
+Para contribuir com uma fase, faça um fork e siga os passos abaixo.
 
 1. Copie um arquivo de `levels/`. Use um nome como `04-biblioteca.json` e coloque `04-biblioteca` no campo `id`. A ordem das fases segue o nome dos arquivos.
 2. Edite o mapa, o destino, os horários, as barreiras e o orçamento. Use o formato abaixo.
